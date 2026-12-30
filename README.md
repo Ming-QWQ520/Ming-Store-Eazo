@@ -1,5 +1,9 @@
 # Ming-Store
 
+[![CI](https://github.com/Ming-QWQ520/Ming-Store-Eazo/actions/workflows/ci.yml/badge.svg)](https://github.com/Ming-QWQ520/Ming-Store-Eazo/actions/workflows/ci.yml)
+[![Release](https://github.com/Ming-QWQ520/Ming-Store-Eazo/actions/workflows/release.yml/badge.svg)](https://github.com/Ming-QWQ520/Ming-Store-Eazo/actions/workflows/release.yml)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
+
 面向中国大陆用户的 **GitHub 项目浏览器**（Android 原生应用，Flutter 3.50.1 纯原生构建，非网页套壳）。
 
 Ming-Store 把「找到项目 → 看懂项目 → 拿到 Release 安装包 → 管理本地文件」做成一条完整的链路：浏览与搜索 GitHub 热门项目，在详情页一次性看到仓库的十二个信息模块，用 LLM 把英文内容翻成中文（原文随时可切回），通过 `https://gh-proxy.com/` 加速下载 Release 资产，后台下载带通知栏进度和 APP 内灵动岛进度，更新时校验 SHA-256 后再安装，下载下来的文件统一进入 Library 管理。
