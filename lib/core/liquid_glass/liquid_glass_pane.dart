@@ -31,7 +31,7 @@ class LiquidGlassPane extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final effectiveMode = mode ?? ref.watch(liquidGlassModeProvider);
+    final LiquidGlassMode effectiveMode = mode ?? ref.watch(liquidGlassModeProvider);
     final spec = LiquidGlassSpec.of(effectiveMode);
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final baseColor = isDark ? const Color(0xFF14161B) : const Color(0xFFF6F7FB);

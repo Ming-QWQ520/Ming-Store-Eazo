@@ -47,7 +47,7 @@ class _FeedPageState extends ConsumerState<FeedPage> {
   @override
   Widget build(BuildContext context) {
     final feedAsync = ref.watch(feedControllerProvider(_sort));
-    final library = ref.watch(libraryControllerProvider).valueOrNull ?? const <DownloadRecord>[];
+    final library = ref.watch(libraryControllerProvider).value ?? const <DownloadRecord>[];
     final downloadedRepos = library.map((record) => record.fullName).toSet();
 
     return Scaffold(
@@ -169,7 +169,7 @@ class _FeedCard extends ConsumerWidget {
     final description = repo.description;
     String? translated;
     if (description != null && description.trim().isNotEmpty) {
-      translated = ref.watch(translatedDescriptionProvider(description)).valueOrNull;
+      translated = ref.watch(translatedDescriptionProvider(description)).value;
     }
     return RepoCard(
       repo: repo,

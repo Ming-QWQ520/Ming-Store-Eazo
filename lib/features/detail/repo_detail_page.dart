@@ -138,7 +138,7 @@ class _RepoHeaderState extends ConsumerState<_RepoHeader> {
     final description = detail.description ?? '';
     String? translated;
     if (description.trim().isNotEmpty) {
-      translated = ref.watch(translatedDescriptionProvider(description)).valueOrNull;
+      translated = ref.watch(translatedDescriptionProvider(description)).value;
     }
     final shownDescription =
         (!_showOriginalDescription && translated != null) ? translated : description;

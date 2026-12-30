@@ -37,7 +37,7 @@ class ReadmeTab extends ConsumerWidget {
         if (readme.trim().isEmpty) {
           return const EmptyView(message: '该仓库暂无 README', icon: Icons.description_outlined);
         }
-        final translated = translationAsync.valueOrNull;
+        final translated = translationAsync.value;
         final hasTranslation = translated != null && translated.trim().isNotEmpty;
         final showTranslation = hasTranslation && !showOriginal;
 

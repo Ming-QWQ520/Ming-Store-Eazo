@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ming_store/core/domain/entities/translation_provider_config.dart';
 import 'package:ming_store/core/domain/repositories/library_repository.dart';
 import 'package:ming_store/core/translation/chat_completion_client.dart';
+import 'package:ming_store/core/translation/markdown_protection.dart';
 import 'package:ming_store/core/translation/translation_service.dart';
 
 import '../helpers/fakes.dart';

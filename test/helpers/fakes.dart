@@ -20,6 +20,14 @@ class FakeGitHubRepository implements GitHubRepository {
     this.topics = const [],
     this.branches = const [],
     this.readme = '',
+    this.issues = const [],
+    this.pulls = const [],
+    this.runs = const [],
+    this.contributors = const [],
+    this.contents = const [],
+    this.commits = const [],
+    this.latestRelease,
+    this.checksumText,
   });
 
   List<RepoSummary> feed;

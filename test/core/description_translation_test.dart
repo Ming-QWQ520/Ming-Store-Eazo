@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ming_store/core/domain/entities/translation_provider_config.dart';
+import 'package:ming_store/core/domain/repositories/library_repository.dart';
 import 'package:ming_store/features/feed/description_translation.dart';
 
 import '../helpers/fakes.dart';

@@ -16,7 +16,7 @@ class DownloadsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final tasks = ref.watch(downloadControllerProvider);
     final controller = ref.read(downloadControllerProvider.notifier);
-    final records = ref.watch(libraryControllerProvider).valueOrNull ?? const <DownloadRecord>[];
+    final records = ref.watch(libraryControllerProvider).value ?? const <DownloadRecord>[];
 
     return Scaffold(
       appBar: AppBar(

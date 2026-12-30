@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/router/routes.dart';
 import '../../core/download/download_controller.dart';
+import '../../core/download/download_models.dart';
 import '../../core/liquid_glass/liquid_glass_pane.dart';
 import '../../core/providers/settings_controller.dart';
 import '../../shared/utils/formatters.dart';

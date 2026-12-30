@@ -8,6 +8,7 @@ import '../../core/download/download_controller.dart';
 import '../../core/download/update_service.dart';
 import '../../core/providers/core_providers.dart';
 import '../../shared/utils/formatters.dart';
+import '../library/library_controller.dart';
 
 /// 检查更新 → 用户确认 → 加入下载队列 的完整交互入口。
 Future<void> checkAndPromptDownload(
@@ -48,13 +49,15 @@ Future<void> checkAndPromptDownload(
     return;
   }
 
-  if (!result.hasUpdate && existing != null) {
+  final UpdateCheckResult resolved = result;
+
+  if (!resolved.hasUpdate && existing != null) {
     messenger.showSnackBar(
       SnackBar(
-        content: Text('已是最新版本（${result.latestTag}）'),
+        content: Text('已是最新版本（${resolved.latestTag}）'),
         action: SnackBarAction(
           label: '重新下载',
-          onPressed: () => _enqueue(ref, result!, owner: owner, repo: repo),
+          onPressed: () => _enqueue(ref, resolved, owner: owner, repo: repo),
         ),
       ),
     );
@@ -64,19 +67,19 @@ Future<void> checkAndPromptDownload(
   final confirmed = await showDialog<bool>(
     context: context,
     builder: (dialogContext) => AlertDialog(
-      title: Text(existing == null ? '下载项目释放包' : '发现新版本 ${result!.latestTag}'),
+      title: Text(existing == null ? '下载项目释放包' : '发现新版本 ${resolved.latestTag}'),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('版本：${result.latestTag}'),
+          Text('版本：${resolved.latestTag}'),
           if (existing != null) Text('当前本地版本：${existing.tag}'),
           const SizedBox(height: 8),
-          Text('文件：${result.asset.name}'),
-          Text('大小：${formatBytes(result.asset.size)}'),
+          Text('文件：${resolved.asset.name}'),
+          Text('大小：${formatBytes(resolved.asset.size)}'),
           const SizedBox(height: 8),
           Text(
-            result.expectedSha256 == null
+            resolved.expectedSha256 == null
                 ? '该 Release 未提供 SHA-256 校验值，下载完成后将只记录文件哈希。'
                 : '下载完成后会校验 SHA-256，校验不通过不会安装。',
             style: Theme.of(dialogContext).textTheme.bodySmall,
@@ -97,7 +100,7 @@ Future<void> checkAndPromptDownload(
   );
 
   if (confirmed != true) return;
-  _enqueue(ref, result, owner: owner, repo: repo);
+  _enqueue(ref, resolved, owner: owner, repo: repo);
   messenger.showSnackBar(
     SnackBar(
       content: const Text('已加入下载队列'),
@@ -140,7 +143,7 @@ class RepoDownloadBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final repoKey = '$owner/$repo';
-    final records = ref.watch(libraryControllerProvider).valueOrNull ?? const <DownloadRecord>[];
+    final records = ref.watch(libraryControllerProvider).value ?? const <DownloadRecord>[];
     DownloadRecord? existing;
     for (final record in records) {
       if (record.fullName == repoKey) existing = record;
