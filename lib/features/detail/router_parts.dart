@@ -33,6 +33,7 @@ String? guardLocation({
     final repo = pathParameters['repo'] ?? '';
     final validSegment = RegExp(r'^[A-Za-z0-9._-]+$');
     if (owner.isEmpty || repo.isEmpty) return Routes.feed;
+    if (owner == '.' || owner == '..' || repo == '.' || repo == '..') return Routes.feed;
     if (!validSegment.hasMatch(owner) || !validSegment.hasMatch(repo)) return Routes.feed;
     if (location.endsWith('/blob') && (queryParameters['path'] ?? '').trim().isEmpty) {
       return Routes.repo(owner, repo);

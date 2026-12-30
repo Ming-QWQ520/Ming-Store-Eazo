@@ -79,7 +79,7 @@ void main() {
       expect(slice.items.single.stars, 160000);
       expect(slice.hasMore, isTrue);
       expect(adapter.requests.single.queryParameters['sort'], 'stars');
-      expect(adapter.requests.single.path, '/search/repositories');
+      expect(adapter.requests.single.uri.path, '/search/repositories');
     });
 
     test('fetchRepoDetail 解析 owner/watchers/subscribers/topics/license', () async {

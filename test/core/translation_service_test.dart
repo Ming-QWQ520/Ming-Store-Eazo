@@ -29,7 +29,7 @@ void main() {
       expect(key1, key2);
       expect(key1, isNot(key3));
       expect(key1, isNot(key4));
-      expect(key1.split('|').length, 3);
+      expect(key1.split('|').length, 5);
       expect(key1.split('|').first.length, 64);
     });
   });

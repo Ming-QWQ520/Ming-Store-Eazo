@@ -15,7 +15,7 @@ enum LiquidGlassMode {
     for (final mode in LiquidGlassMode.values) {
       if (mode.name == name) return mode;
     }
-    return LiquidGlassMode.none;
+    return LiquidGlassMode.standard;
   }
 
   /// 是否启用玻璃（standard / ultra 为开启）。

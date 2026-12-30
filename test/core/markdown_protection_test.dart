@@ -5,8 +5,8 @@ void main() {
   group('MarkdownProtection.protect', () {
     test('链接锚文本可翻译，URL 被占位符保护', () {
       final protection = MarkdownProtection.protect('See [the docs](https://example.com/docs) for details.');
-      expect(protection.skeleton, contains('[the docs]⟦0⟧'));
-      expect(protection.placeholders, ['(https://example.com/docs)']);
+      expect(protection.skeleton, contains('[the docs](⟦0⟧)'));
+      expect(protection.placeholders, ['https://example.com/docs']);
       expect(protection.restore(protection.skeleton), 'See [the docs](https://example.com/docs) for details.');
     });
 

@@ -37,11 +37,13 @@ class MarkdownProtection {
       final linkText = _linkText(token);
       if (linkText != null) {
         // [锚文本](url)：锚文本可翻译，URL 用占位符保护
+        final closeIndex = token.indexOf('](');
         buffer.write('[');
         buffer.write(linkText);
-        buffer.write(']');
+        buffer.write('](');
         buffer.write(_token(placeholders.length));
-        placeholders.add(token.substring(linkText.length + 1));
+        buffer.write(')');
+        placeholders.add(token.substring(closeIndex + 2, token.length - 1));
       } else {
         buffer.write(_token(placeholders.length));
         placeholders.add(token);
@@ -55,7 +57,7 @@ class MarkdownProtection {
   /// 若 token 是 `[text](url)` 形式返回锚文本，否则返回 null。
   static String? _linkText(String token) {
     if (!token.startsWith('[') || !token.endsWith(')')) return null;
-    if (token.startsWith('![')) return null;
+    if (token.startsWith('![') || token.startsWith('[![')) return null;
     final closeIndex = token.indexOf('](');
     if (closeIndex <= 1) return null;
     return token.substring(1, closeIndex);
@@ -135,7 +137,8 @@ class MarkdownProtection {
 
   /// 受保护片段：代码块 > 表格分隔行 > 行内 code > 图片 > 链接 > HTML/尖括号 > 裸 URL。
   static final RegExp _protectedPattern = RegExp(
-    r'(```[\s\S]*?```)'
+    r'(\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\))'
+    r'|(```[\s\S]*?```)'
     r'|(^[ \t]*\|?[ \t:-]*\|[ \t:|-]*$)'
     r'|(`[^`\n]*`)'
     r'|(!\[[^\]]*\]\([^)]*\))'
