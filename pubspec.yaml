@@ -1,0 +1,47 @@
+name: ming_store
+description: "Ming-Store — 面向中国大陆用户的 GitHub 项目浏览器（Android）。"
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # 状态管理 / 路由
+  flutter_riverpod: ^3.5.0
+  riverpod_annotation: ^4.0.8
+  go_router: ^18.2.1
+
+  # 网络 / 存储
+  dio: ^5.12.0
+  sqflite: ^2.4.8
+  path: ^1.9.1
+  path_provider: ^2.1.7
+  shared_preferences: ^2.5.6
+
+  # 后台下载（前台服务 + 通知栏进度）
+  background_downloader: ^9.8.1
+
+  # 校验 / 渲染
+  crypto: ^3.0.8
+  flutter_markdown_plus: ^2.0.2
+
+  # 打开链接 / 安装 APK
+  url_launcher: ^6.3.3
+  open_filex: ^5.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.17.2
+  riverpod_generator: ^4.0.10
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,15 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "build/**"
+  errors:
+    invalid_annotation_target: ignore
+    deprecated_member_use: info
+    deprecated_member_use_from_same_package: info
+
+linter:
+  rules:
+    prefer_single_quotes: true
+    avoid_print: true
